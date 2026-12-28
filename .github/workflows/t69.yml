@@ -1,0 +1,18 @@
+name: t69
+on:
+  workflow_dispatch:
+    inputs:
+      flag:
+        type: boolean
+        required: false
+      level:
+        type: choice
+        options: [low, high]
+      note:
+        type: string
+        required: false
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "flag=${{ inputs.flag }} level=${{ inputs.level }} note=${{ inputs.note }}"
