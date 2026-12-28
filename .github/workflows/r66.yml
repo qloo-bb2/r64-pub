@@ -1,0 +1,11 @@
+name: r66
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo r66-artifact-content > artifact.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r66-artifact
+          path: artifact.txt
